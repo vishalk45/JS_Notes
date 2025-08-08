@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Box Colors</title>
+  <style>
+    .box {
+      width: 150px;
+      height: 150px;
+      margin: 10px;
+      display: inline-block;
+      text-align: center;
+      line-height: 150px;
+      font-weight: bold;
+      border: 2px solid black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">Box 1</div>
+  <div class="box">Box 2</div>
+  <div class="box">Box 3</div>
+  <div class="box">Box 4</div>
+  <div class="box">Box 5</div>
+
+  <script>
+    const boxes = document.querySelectorAll(".box");
+
+    function getRandomColor() {
+      const letters = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    boxes.forEach((box) => {
+      const bg = getRandomColor();
+      const text = getRandomColor();
+      box.style.backgroundColor = bg;
+      box.style.color = text;
+    });
+  </script>
+
+</body>
+</html>
